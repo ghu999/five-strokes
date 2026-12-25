@@ -1,0 +1,752 @@
+# word|pinyin|meaning in these examples.   before[word]after|... applies only in that spot.
+的|de|links a description or an owner to the noun after it
+地|de|turns the word before it into an adverb, like “-ly”
+一辈子[地]|dì|land; fields
+得|de|links a verb to its result or how it is done
+[得]了奖|dé|to get; to win
+…[得]回去|děi|to have to; must
+了|le|shows a completed action or a change
+着|zhe|shows an ongoing action or state
+过|guo|shows that something has been done before
+转[过]身|guò|(after a verb) around; over
+们|men|plural marker for people
+呢|ne|particle for follow-up and rhetorical questions
+吧|ba|particle that softens a suggestion
+吗|ma|particle that makes a yes/no question
+把|bǎ|puts the object before the verb
+一[把]|bǎ|measure word for chairs, knives and things with handles
+被|bèi|by (marks the passive)
+不|bù|no; not
+没|méi|not; did not; to not have
+没有|méi yǒu|to not have; did not; there is no
+还|hái|still; also; even
+不[还]，被|huán|to give back; to repay
+谈[还]钱|huán|to give back; to repay
+都|dōu|all; both; even
+也|yě|also; too; even
+就|jiù|then; right away; just
+才|cái|only then; not until; only
+又|yòu|again; also
+再|zài|again; then; (before an adjective) however
+便|biàn|(formal) then
+跟|gēn|with; to; and
+和|hé|and; with
+在|zài|in; at; on; (before a verb) in the middle of
+给|gěi|to give; to; for
+对|duì|to; toward; for
+觉得都[对]|duì|right; correct
+为|wèi|for; for the sake of
+从|cóng|from
+向|xiàng|to; toward
+往|wǎng|to; toward
+比|bǐ|than; compared with
+连|lián|even
+抽奖[连]|lián|in a row
+连着|lián zhe|in a row; one after another
+像|xiàng|to be like; to seem
+而|ér|and; but
+但|dàn|but
+可|kě|but; however
+道理[可]讲|kě|(before a verb) can; to be worth
+可是|kě shì|but; however
+不过|bù guò|but; however
+可以|kě yǐ|can; may
+会|huì|will; would; to be likely to
+我都[会]了|huì|to know how to
+要|yào|to want; to need to; must; will
+想|xiǎng|to want to; would like; to think
+能|néng|can; to be able to
+肯|kěn|to be willing to
+敢|gǎn|to dare
+愿|yuàn|to be willing
+有|yǒu|to have; there is
+是|shì|to be
+在于|zài yú|to lie in
+说|shuō|to say; to speak
+叫|jiào|to call; to be called; to wake
+看|kàn|to look; to see; to read
+。[看]门|kān|to guard; to look after
+听|tīng|to listen; to hear
+写|xiě|to write
+讲|jiǎng|to tell; to talk about
+来|lái|to come; (before a verb) in order to
+去|qù|to go; (before a verb) to go and
+到|dào|to arrive; to; (after a verb) shows it was achieved
+进|jìn|to enter; into
+出|chū|to come out; to go out; (after a verb) out
+起|qǐ|(after a verb) up
+这[起]|qǐ|measure word for incidents and legal cases
+[起]着|qǐ|(with 作用) to have (an effect)
+交不[起]|qǐ|(after a verb) can afford to
+上|shàng|on; in
+离开[上]|shàng|previous; last
+告[上]|shàng|(after a verb) onto; up to
+拎[上]|shàng|(after a verb) up
+换[上]|shàng|(after a verb) on
+联系不[上]|shàng|(after a verb) shows success: managed to
+我[上]过|shàng|to attend (a class)
+[上]了热搜|shàng|to get onto; to appear on
+里|lǐ|in; inside
+中|zhōng|in; during; among
+连[中]|zhòng|to win; to hit (a target)
+下|xià|under; down
+说[下]一句|xià|next
+天[下]不了|xià|to go down (stairs)
+冲[下]|xià|(after a verb) down
+前|qián|before; ago
+床[前]|qián|in front of
+后|hòu|after
+时|shí|when; at the time of
+边|biān|side; edge
+头|tóu|first (before a number)
+一|yī|one; a
+[一]想到|yī|as soon as; whenever
+[一]推|yī|(before a verb) with one quick move
+打开[一]看|yī|(before a verb) just; once
+[一]听到|yī|as soon as
+[一]上线|yī|as soon as
+[一]登场|yī|as soon as
+[一]算|yī|(before a verb) just; once
+坐[一]坐|yī|(between repeated verbs) for a bit
+老婆|lǎo po|wife
+两|liǎng|two
+几|jǐ|a few; several
+五|wǔ|five
+六|liù|six
+万|wàn|ten thousand
+百|bǎi|hundred
+千|qiān|thousand
+数|shǔ|to count
+过步[数]|shù|number
+[数]千|shù|several
+年|nián|year
+月|yuè|month
+天|tiān|day
+日|rì|day
+周|zhōu|week
+岁|suì|years old
+点|diǎn|a little; some
+两[点]|diǎn|o'clock
+八[点]|diǎn|o'clock
+别[点]|diǎn|to order (food or drink)
+分|fēn|point (in a score)
+度|dù|degree
+个|gè|general measure word
+位|wèi|polite measure word for people
+家|jiā|home; family
+这[家]|jiā|measure word for companies and shops
+两[家]|jiā|measure word for companies and shops
+几[家]|jiā|measure word for companies and shops
+一[家]|jiā|measure word for companies and shops
+张|zhāng|measure word for flat things: paper, photos, tables
+[张]奶奶|Zhāng|Zhang (surname)
+王|Wáng|Wang (surname)
+刘|Liú|Liu (surname)
+条|tiáo|measure word for long things, roads and pieces of news
+条条|tiáo tiáo|every single one
+块|kuài|yuan (spoken)
+份|fèn|measure word for jobs, documents and portions
+笔|bǐ|measure word for sums of money
+段|duàn|measure word for a stretch of time, video or text
+部|bù|measure word for films, series and books
+支|zhī|measure word for teams, candles and pens
+座|zuò|measure word for bridges, towns and mountains
+首|shǒu|measure word for songs and poems
+盏|zhǎn|measure word for lamps
+栋|dòng|measure word for buildings
+层|céng|floor; layer
+根|gēn|measure word for long, thin things
+台|tái|measure word for machines
+道|dào|measure word for questions, dishes and orders
+顿|dùn|measure word for meals
+门|mén|door; gate
+这[门]|mén|measure word for skills and school subjects
+一[门]|mén|measure word for skills and school subjects
+件|jiàn|measure word for matters, clothes and items
+只|zhǐ|only; just
+一[只]|zhī|measure word for animals, hands and stocks
+盘|pán|a game (of chess); a plate of
+一[盘]|pán|a plate of
+杯|bēi|cup; glass
+壶|hú|a pot of
+场|chǎng|measure word for shows, games and events
+在[场]边|chǎng|field; court
+轮|lún|round (of a contest)
+句|jù|sentence; phrase
+名|míng|measure word for people
+排|pái|row
+次|cì|time (how many times)
+步|bù|step
+行|xíng|OK; will do
+一[行]|háng|row; line
+页|yè|page
+折|zhé|discount: 一折 means paying 10% of the price
+圈|quān|circle; ring
+倍|bèi|times; -fold
+那|nà|that; (at the start of a sentence) then
+这|zhè|this
+每|měi|every
+各|gè|each
+哪|nǎ|which; (in rhetorical questions) how
+谁|shéi|who; whoever
+什么|shén me|what; anything
+怎么|zěn me|how; (after 没) not really
+所谓|suǒ wèi|so-called; what is known as
+这样|zhè yàng|like this; such
+某|mǒu|a certain; some
+一家|yī jiā|one (company, shop or family)
+一句|yī jù|a sentence; a few words
+一个|yī gè|one; a
+一次|yī cì|once; one time
+三次|sān cì|three times
+第三|dì sān|third
+第四|dì sì|fourth
+第六十|dì liù shí|sixtieth
+一点|yī diǎn|a little
+一口|yī kǒu|a mouthful; a bite; a sip
+一边|yī biān|(used twice) while doing one thing, doing another
+一时|yī shí|for a short while
+一世|yī shì|a whole lifetime
+一路|yī lù|all the way
+一样|yī yàng|the same
+一轮|yī lún|one round
+一套|yī tào|a set of; one (house or apartment)
+一周|yī zhōu|one week
+一定|yī dìng|necessarily; certainly
+一起|yī qǐ|together
+一直|yī zhí|always; all along; continuously
+一下|yī xià|(after a verb) briefly; a bit
+一早|yī zǎo|early in the morning
+一开始|yī kāi shǐ|at the very beginning
+第二|dì èr|second; next
+几十|jǐ shí|dozens
+几个|jǐ gè|a few; several
+多|duō|many; much; more
+不管[多]|duō|(before an adjective) how; no matter how
+少|shǎo|few; less
+[少]喝|shǎo|(before a verb) don't do so much of
+[少]了一个|shǎo|to be missing
+很|hěn|very
+太|tài|too; so
+最|zuì|most
+全|quán|all; entirely; whole
+老|lǎo|old
+小|xiǎo|small; young
+大|dà|big; large
+好|hǎo|good; well
+约[好]|hǎo|(after a verb) shows it is settled
+[好]走|hǎo|(before a verb) easy to
+短|duǎn|short; mere
+香|xiāng|(of sleep) sound; fragrant
+急|jí|anxious; in a hurry
+气|qì|to be angry
+重|chóng|again; over
+太[重]|zhòng|heavy
+红|hóng|red; to turn red
+凉|liáng|cool; cold
+空|kōng|empty
+强|qiáng|strong
+快|kuài|soon; almost; fast
+远|yuǎn|far
+死|sǐ|to die
+光|guāng|just; alone
+卖[光]|guāng|(after a verb) all gone
+花|huā|to spend (money or time)
+送[花]|huā|flower
+靠|kào|to rely on; by means of
+凭|píng|relying on; by means of
+打|dǎ|to make (a call); to hit
+[打]广告|dǎ|to run (an ad)
+[打]价格战|dǎ|to fight (a war)
+[打]了十年|dǎ|to play (a ball game)
+钱[打]|dǎ|to transfer (money)
+开|kāi|to open; to start (a business)
+[开]着跑车|kāi|to drive
+[开]不进来|kāi|to drive
+，[开]出|kāi|to offer (a price or wage)
+新[开]的|kāi|to open (a business)
+发|fā|to send; to post; to hand out
+没[发]起来|fā|(of dough) to rise
+装|zhuāng|to install
+全[装]|zhuāng|to hold; to be stored
+收|shōu|to collect; to receive
+升|shēng|to rise; to be promoted
+改|gǎi|to change; to revise; to switch to
+换|huàn|to change; to swap
+放|fàng|to put; to place
+[放]盐|fàng|to put in
+[放]辣椒|fàng|to put in
+[放]了一段|fàng|to play (a recording)
+[放]十|fàng|to give (time off)
+拍|pāi|to take (a photo); to film
+[拍]拍裤子|pāi|to pat
+拍[拍]裤子|pāi|to pat
+当|dāng|to work as; to be
+可以[当]|dàng|to use as; to pass for
+考|kǎo|to test; to be on the test
+带|dài|to carry; to have
+住|zhù|to live; to stay
+坐|zuò|to sit
+做|zuò|to do; to make
+成|chéng|to become; into
+变|biàn|to change
+翻|fān|to flip; to turn over
+都[翻]了|fān|to double; to multiply
+划|huá|to scratch; to cut
+涨|zhǎng|to rise (in price)
+跌|diē|to fall (in price)
+赔|péi|to lose money; to pay compensation
+撑|chēng|to hold on; to keep going
+封|fēng|to close off; to seal
+断|duàn|to run out; to break
+货|huò|goods; stock
+垫|diàn|to pay for someone for now
+摊|tān|to spread out (batter)
+抢|qiǎng|to rush to; to compete to do
+摔|shuāi|to slam; to throw down
+烧|shāo|to heat; to boil; to burn
+捐|juān|to donate
+投|tóu|to cast (a vote); to throw
+票|piào|ticket
+投过[票]|piào|vote; ballot
+管|guǎn|to control; to look after
+弄|nòng|to make; to cause
+惯|guàn|to spoil (a child)
+信|xìn|to believe
+词|cí|words; lines (of a speech)
+题|tí|question (on a test)
+口|kǒu|mouth; opening
+班|bān|class
+纸|zhǐ|paper
+身|shēn|body
+离|lí|away from; to leave
+约|yuē|to arrange; to agree to meet
+订|dìng|to order; to book
+同|tóng|same
+算|suàn|to calculate; to count
+办|bàn|to hold (an event); to handle
+夜|yè|night
+加|jiā|to add
+端|duān|to carry (held level in the hands)
+菜|cài|dish; food
+告|gào|to sue; to tell
+晒|shài|to show off online; to put in the sun
+干|gàn|to do
+关|guān|to close; to turn off
+刀|dāo|knife
+服|fú|clothes
+店|diàn|shop
+节|jié|festival
+球|qiú|ball
+列|liè|to list
+补|bǔ|to add; to make up for; to patch
+愣|lèng|to freeze; to be stunned
+话|huà|words; something said
+越|yuè|(used twice) the more … the more …
+活|huó|to live
+留|liú|to keep; to stay
+搬|bān|to move; to carry
+陪|péi|to keep someone company
+背|bēi|to carry on one's back
+省|shěng|to save (money)
+问[省]|shěng|province
+假|jià|time off; leave
+藏|cáng|to hide
+弹|tán|to play (piano, guitar)
+泡|pào|to brew; to steep
+待|dāi|to stay
+喂|wèi|to feed
+倒|dào|to pour; to dump
+突然[倒]|dǎo|to fall over
+教|jiāo|to teach
+转|zhuǎn|to turn
+觉|jiào|sleep
+铺|pù|shop
+厂|chǎng|factory
+校|xiào|school
+推|tuī|to push
+响|xiǎng|to ring; to sound
+落|luò|to fall; to come to an end
+爆|bào|to burst; to explode
+受|shòu|to suffer; to receive
+哼|hēng|to hum
+蹲|dūn|to squat
+朝政|cháo zhèng|affairs of state
+期末考试|qī mò kǎo shì|final exam
+好运气|hǎo yùn qi|good luck
+投资人|tóu zī rén|investor
+街坊|jiē fang|neighbor; people from the neighborhood
+队服|duì fú|team uniform
+面馆|miàn guǎn|noodle shop
+渔村|yú cūn|fishing village
+球衣|qiú yī|(sports) jersey
+老师傅|lǎo shī fu|old master; experienced craftsman
+分钟|fēn zhōng|minute
+干干净净|gān gān jìng jìng|spotless; completely clean
+深蹲|shēn dūn|squat (exercise)
+热搜|rè sōu|trending topics
+点赞|diǎn zàn|to like (a post)
+说不出来|shuō bu chū lái|unable to say; can't get the words out
+小杰|Xiǎo Jié|Xiao Jie (a boy's name)
+小赵|Xiǎo Zhào|Xiao Zhao: “young Zhao”
+小林|Xiǎo Lín|Xiao Lin: “young Lin”
+老周|Lǎo Zhōu|Lao Zhou: “old Zhou”
+老李|Lǎo Lǐ|Lao Li: “old Li”
+老吴|Lǎo Wú|Lao Wu: “old Wu”
+老陈|Lǎo Chén|Lao Chen: “old Chen”
+半程马拉松|bàn chéng mǎ lā sōng|half marathon
+医药费|yī yào fèi|medical expenses
+棋坛|qí tán|the chess world
+出了名|chū le míng|famous; well known (for)
+拉花|lā huā|latte art
+门口|mén kǒu|doorway; entrance
+村口|cūn kǒu|entrance to the village
+计划表|jì huà biǎo|plan; schedule
+撤资|chè zī|to withdraw investment
+交稿|jiāo gǎo|to turn in a manuscript
+意识到|yì shí dào|to realize
+自知|zì zhī|to know (about oneself)
+自然醒|zì rán xǐng|to wake up naturally, with no alarm
+小姑娘|xiǎo gū niang|little girl
+篮球赛|lán qiú sài|basketball game
+翻过来|fān guò lái|to turn over
+数字货币|shù zì huò bì|digital currency; crypto
+打印纸|dǎ yìn zhǐ|printer paper
+二十|èr shí|twenty
+起来|qǐ lai|(after a verb) up; to start to
+下来|xià lai|(after a verb) down; shows something is settled or done
+下去|xià qù|to go on; (after a verb) to continue
+过去|guò qù|to pass; to go by
+过来|guò lai|to come over
+出来|chū lai|(after a verb) out
+上去|shàng qù|to go up; (after a verb) up, in
+不了|bu liǎo|(after a verb) cannot
+不得|bù dé|must not
+不见|bù jiàn|to be missing; to disappear
+不是|bù shì|is not
+不会|bù huì|cannot; not know how to; will not
+不好|bù hǎo|not good
+就是|jiù shì|to be exactly; just; simply
+就要|jiù yào|to be about to; will soon
+只是|zhǐ shì|just; only; merely
+只有|zhǐ yǒu|only; there is only
+还是|hái shi|still; after all
+原来|yuán lái|it turns out; originally
+本来|běn lái|originally; at first
+上面|shàng miàn|on it; above
+引起[上面]|shàng miàn|the higher-ups
+下面|xià miàn|below; underneath
+旁边|páng biān|beside; next to
+对面|duì miàn|across the street; opposite
+身后|shēn hòu|behind (someone)
+后面|hòu mian|behind; at the back
+地方|dì fang|place
+地上|dì shang|on the ground
+事情|shì qing|matter; thing
+告诉|gào su|to tell
+故事|gù shi|story
+生意|shēng yi|business
+生气|shēng qì|to get angry
+大爷|dà ye|“uncle”: polite word for an older man
+大叔|dà shū|“uncle”: a middle-aged man
+阿姨|ā yí|“auntie”: polite word for a middle-aged woman
+太太|tài tai|wife; Mrs.
+老太太|lǎo tài tai|old lady
+同学|tóng xué|classmate; fellow student
+教练|jiào liàn|coach; trainer
+编辑|biān jí|editor; to edit
+裁判|cái pàn|referee; umpire
+家长|jiā zhǎng|parent; guardian
+导师|dǎo shī|advisor; mentor
+评委|píng wěi|(contest) judges
+销售|xiāo shòu|salesperson; sales
+孙子|sūn zi|grandson
+口音|kǒu yīn|accent
+体检|tǐ jiǎn|physical checkup
+报告|bào gào|report
+录音|lù yīn|audio recording
+监控|jiān kòng|surveillance (camera footage)
+借口|jiè kǒu|excuse; pretext
+热情|rè qíng|warm; friendly; enthusiastic
+明白|míng bai|to understand; clear
+干脆|gān cuì|simply; might as well
+根本|gēn běn|(with a negative) at all
+特别|tè bié|especially; very
+直接|zhí jiē|directly; straight
+随便|suí biàn|casually; however one likes
+轻松|qīng sōng|relaxed; at ease
+专门|zhuān mén|specially; on purpose
+明显|míng xiǎn|obviously; clear
+激动|jī dòng|excited; emotional
+理想|lǐ xiǎng|ideal; dream
+作文|zuò wén|essay (for school)
+物业|wù yè|property management (company)
+小区|xiǎo qū|housing complex; residential community
+流量|liú liàng|online traffic; views
+网络|wǎng luò|the internet; network
+上线|shàng xiàn|to go live; to launch
+推出|tuī chū|to launch; to release
+登场|dēng chǎng|to make one's entrance
+新人|xīn rén|newcomer
+淘汰|táo tài|to knock out; to eliminate
+闯进|chuǎng jìn|to make it into; to burst into
+腰斩|yāo zhǎn|to be cut in half
+大戏|dà xì|a big drama; a grand show
+上演|shàng yǎn|to play out; to be staged
+陪伴|péi bàn|companionship; to keep company
+大事|dà shì|something big; a major matter
+应用|yìng yòng|app; to apply
+感觉|gǎn jué|feeling; to feel
+镇长|zhèn zhǎng|mayor of a town
+转身|zhuǎn shēn|to turn around
+全场|quán chǎng|everyone present
+“[全场]|quán chǎng|store-wide
+味道|wèi dao|taste; flavor
+进场|jìn chǎng|to arrive on site
+填满|tián mǎn|to fill up
+解决|jiě jué|to take care of; to solve
+年会|nián huì|annual company party
+酒店|jiǔ diàn|hotel
+跟着|gēn zhe|to follow; along with
+股票|gǔ piào|stocks; shares
+三代|sān dài|three generations
+潜伏|qián fú|to go undercover; to lie low
+机场|jī chǎng|airport
+楼上|lóu shàng|upstairs
+楼|lóu|floor (of a building); building
+背面|bèi miàn|the back; reverse side
+积蓄|jī xù|savings
+当晚|dàng wǎn|that same evening
+当地|dāng dì|local; in that place
+当众|dāng zhòng|in public
+报警|bào jǐng|to call the police
+车厢|chē xiāng|train car
+疫情|yì qíng|epidemic; pandemic
+规矩|guī ju|rule; custom
+乱|luàn|carelessly; any old way
+停车|tíng chē|to park
+罚单|fá dān|ticket (a fine)
+关门|guān mén|to close down; to shut the door
+电台|diàn tái|radio station
+经历|jīng lì|experience; to go through
+眼圈|yǎn quān|rim of the eye
+外地|wài dì|out of town; other parts of the country
+到底|dào dǐ|(in a question) exactly; on earth
+日子|rì zi|date; days
+题目|tí mù|question; topic
+答应|dā ying|to promise; to agree
+假期|jià qī|vacation; days off
+店铺|diàn pù|shop
+跑车|pǎo chē|sports car
+来往|lái wǎng|to have contact; to come and go
+以上|yǐ shàng|the above
+情节|qíng jié|plot; story line
+结尾|jié wěi|ending
+项目|xiàng mù|project
+作用|zuò yòng|role; effect
+救援|jiù yuán|rescue
+案件|àn jiàn|(legal) case
+按钮|àn niǔ|button
+广告|guǎng gào|advertisement
+投资|tóu zī|to invest; investment
+流行|liú xíng|popular
+面试|miàn shì|(job) interview
+同情|tóng qíng|sympathetically; sympathy
+注意|zhù yì|attention; to pay attention
+玩笑|wán xiào|joke
+聚餐|jù cān|group dinner
+菜谱|cài pǔ|recipe; cookbook
+笔记|bǐ jì|notes
+补课|bǔ kè|to catch up on lessons
+清单|qīng dān|list
+观众|guān zhòng|audience; viewers
+节目|jié mù|(TV) program; show
+改进|gǎi jìn|improvement; to improve
+评论|píng lùn|to comment; comment
+新闻|xīn wén|news
+合照|hé zhào|group photo
+直播|zhí bō|to broadcast live
+板书|bǎn shū|writing on the blackboard
+讲课|jiǎng kè|to teach a class
+准备|zhǔn bèi|to prepare; to get ready
+云南|Yún nán|Yunnan (a province in the southwest)
+湖南|Hú nán|Hunan (a province in south-central China)
+东北|Dōng běi|the Northeast of China
+南方|nán fāng|the south (of China)
+月光|yuè guāng|moonlight
+诈骗|zhà piàn|fraud; to swindle
+骚扰|sāo rǎo|to harass; to bother
+网红|wǎng hóng|influencer; internet celebrity
+有的|yǒu de|some
+有些|yǒu xiē|somewhat; some
+自然|zì rán|naturally
+那会儿|nà huìr|at that time
+那边|nà bian|over there
+那里|nà li|there
+那天|nà tiān|that day
+早上|zǎo shang|morning; early morning
+晚上|wǎn shang|evening; night
+东西|dōng xi|thing; stuff
+穿着|chuān zhe|to be wearing
+花样|huā yàng|trick; variety
+不停|bù tíng|non-stop
+成功|chéng gōng|to succeed; success
+言行|yán xíng|words and actions
+来说|lái shuō|(对…来说) for; as far as … is concerned
+后来|hòu lái|later; afterwards
+高考|gāo kǎo|China's college entrance exam
+高中|gāo zhōng|high school
+初中|chū zhōng|middle school
+倒数|dào shǔ|counting from the bottom
+等到|děng dào|to wait until
+等|děng|to wait for
+绕路|rào lù|to take a detour
+拿|ná|to hold; to take; to get
+跑|pǎo|to run; to go (some distance)
+走|zǒu|to walk; to leave
+怕|pà|to be afraid
+谢|xiè|to thank
+笑|xiào|to laugh; to smile; to laugh at
+送|sòng|to give; to see someone off
+借|jiè|to borrow; to lend
+玉|yù|jade
+深|shēn|deep
+养|yǎng|to raise; to keep (pets)
+赢|yíng|to win
+输|shū|to lose
+丢|diū|to lose
+总|zǒng|always
+常|cháng|often
+手|shǒu|hand
+嘴|zuǐ|mouth
+事|shì|matter; thing
+人|rén|person; people
+男人|nán rén|man
+查|chá|to look up; to check
+喝|hē|to drink
+结果|jié guǒ|as a result; it turned out
+车|chē|car; vehicle
+读|dú|to read; to attend (school)
+重点|zhòng diǎn|the main point
+别|bié|don't
+猫|māo|cat
+冲|chōng|to rush; to plunge
+更|gèng|even more
+种|zhòng|to farm; to plant
+教会|jiāo huì|to teach (someone how)
+管子|guǎn zi|pipe
+见|jiàn|to see
+看好|kàn hǎo|to have high hopes for; to be optimistic about
+朝|cháo|facing; toward
+正|zhèng|just in the middle of
+胖|pàng|fat; to gain weight
+俩|liǎ|two (people)
+缝|fèng|crack; gap
+塞|sāi|to stuff; to slip in
+汤|tāng|soup
+摸|mō|to touch
+笼子|lóng zi|cage
+合|hé|to close
+刚|gāng|just (now); only a moment ago
+让|ràng|to let; to make (someone do or feel)
+站|zhàn|to stand
+救助[站]|zhàn|station; center
+愿意|yuàn yì|to be willing
+完全|wán quán|completely
+明确|míng què|clearly; definite
+正式|zhèng shì|formally; official
+工作|gōng zuò|work; job; to work
+怀疑|huái yí|to suspect; to doubt
+力量|lì liang|strength; power
+大家|dà jiā|everyone
+恶作剧|è zuò jù|prank; practical joke
+整|zhěng|whole; entire
+刻|kè|moment
+保健品|bǎo jiàn pǐn|health supplement
+解|jiě|to solve
+一脸|yī liǎn|with a … look all over one's face
+小明|Xiǎo Míng|Xiao Ming (the usual boy's name in jokes)
+来钱|lái qián|to bring in money
+听起来|tīng qǐ lai|to sound (like)
+碎碎平安|suì suì píng ān|a pun: 碎碎 (broken) sounds like 岁岁 (year after year), so “peace every year”
+不小心|bù xiǎo xīn|accidentally
+中国人|Zhōng guó rén|Chinese person; Chinese people
+困意|kùn yì|sleepiness
+早点|zǎo diǎn|a bit earlier
+挺|tǐng|quite; pretty
+迷上|mí shàng|to get hooked on
+播|bō|to broadcast
+罚|fá|to punish
+糖|táng|candy; sugar
+抓|zhuā|to catch; to grab; to scratch
+正好|zhèng hǎo|just right
+回复|huí fù|to reply
+指|zhǐ|to point at
+[回]邮件|huí|to reply to
+回|huí|to return; to go back
+集|jí|episode
+归|guī|to be up to (someone); to be someone's job
+牢|láo|prison
+打架[坐]|zuò|(with 牢) to serve time
+招|zhāo|to hire; to recruit
+床|chuáng|bed
+两[床]|chuáng|measure word for quilts
+晚上[铺]|pū|to spread; to lay out
+别[老]|lǎo|(before a verb) always; keep on
+一整[只]|zhī|measure word for animals
+设计[部]|bù|department
+技术[部]|bù|department
+市场[部]|bù|department
+一刻[起]|qǐ|from … on
+愣[住]|zhù|(after a verb) stock-still; firmly
+控制[住]|zhù|(after a verb) firmly; under control
+用不[上]|shàng|(after a verb) shows it works out
+联系[上]|shàng|(after a verb) shows success: managed to
+[上]大学|shàng|to attend (school)
+[上]个周末|shàng|last; previous
+[下]一集|xià|next
+只[中]过|zhòng|to win; to hit (a target)
+日子[过]|guò|to live; to spend (time)
+[过]了一会儿|guò|to pass (of time)
+刚考[过]|guò|(after a verb) shows success: passed
+桌[前]|qián|in front of
+先[打]|dǎ|to give (a yawn)
+也[打]|dǎ|to give (a yawn)
+包|bāo|a pack of
+双|shuāng|a pair of
+馆|guǎn|hall; library building
+既|jì|(既…又…) both … and …
+因|yīn|because of
+趁|chèn|to take advantage of (a moment)
+尽管|jǐn guǎn|feel free to; go ahead and
+年代|nián dài|era; years
+慈善|cí shàn|charity
+争|zhēng|to argue; to compete
+念|niàn|to read out
+厨师[收]|shōu|to take on (as a student)
+怕[送]|sòng|to deliver
+坨|tuó|(of noodles) to clump together
+每次[点]|diǎn|to order (food or drink)
+外卖|wài mài|takeout; food delivery
+[分]不开|fēn|to separate
+火势|huǒ shì|the force of a fire
+修|xiū|to repair
+皮|pí|leather
+[吃]过不少苦|chī|to endure (hardship)
+苦|kǔ|hardship; bitter
+口|kǒu|mouth; opening
+叹了[口]|kǒu|measure word for breaths
+口[气]|qì|breath
+多大|duō dà|how old
+摆|bǎi|to set out; to wave (one's hand)
+顿|dùn|measure word for meals and scoldings
+真是|zhēn shì|really is; truly
+一向|yī xiàng|always; all along
+钟|zhōng|clock
+退|tuì|to return; to send back
+错|cuò|mistake; fault; wrong
+露出|lù chū|to show; to be exposed
+锁|suǒ|to lock
+队|duì|team
+面|miàn|noodles
+当着客人的[面]|miàn|(当着…的面) in front of (someone)
