@@ -138,6 +138,13 @@ def toks(s, w):
             out.append(t)
     return '|'.join(out)
 
+# practice sentences: new situations that never appear on the study page
+drill = {}
+for fn in sorted(C.glob('practice-*.txt')):
+    for block in re.split(r'^# ', fn.read_text('utf8'), flags=re.M)[1:]:
+        w, *ls = block.strip().splitlines()
+        drill[w.strip()] = {m: [[x.strip() for x in l[1:].split('||')] for l in ls if l[:1] == m] for m in '+-'}
+
 deck, errs = [], []
 def pair(s): a, b = s.split('||'); return a.strip(), b.strip()
 for fn in ('deck-channel.txt', 'deck-hsk.txt', 'deck-two.txt'):
@@ -145,19 +152,18 @@ for fn in ('deck-channel.txt', 'deck-hsk.txt', 'deck-two.txt'):
         zh, en = pair(f['s']); ten, tzh = pair(f['t']); bad, why = pair(f['b'])
         xs = [x.strip().split('=') for x in f['x'].split(';')]
         sents = [x.strip() for x in re.findall(r'[^。！？]+[。！？]?[”’]?', f['p'])]
-        good = next((x for x in sents if w in x), None)
-        for ok, m in ((zh.count(w)==1,'sentence'),(good,'paragraph'),(w in tzh,'model'),(w in bad,'misuse'),(len(xs)==3,'lookalikes'),(not k or k in src,'source')):
+        q, b = drill.get(w, {'+': [], '-': []}).values()
+        for ok, m in ((zh.count(w)==1,'sentence'),(any(w in x for x in sents),'paragraph'),(len(q)==3 and all(len(x)==2 and x[0].count(w)==1 for x in q),'practice sentences'),(len(b)==3 and all(len(x)==2 and w in x[0] for x in b),'practice misuses'),(len({x[0] for x in q+b}|{zh,tzh,bad})==9 and not any(x[0] in f['p'] for x in q),'repeated sentence'),(w in tzh,'model'),(w in bad,'misuse'),(len(xs)==3,'lookalikes'),(not k or k in src,'source')):
             if not ok: errs.append(f'{w}: {m}')
         e = look(w)
-        good = re.sub(r'^[”’]', '', good or '')
-        if good.count('“') != good.count('”'): good = re.sub('[“”]', '', good)
         deck.append({'w': w, 'p': pinyin(w), 'tr': e['traditional'] if e else '', 'g': SHORT.get(w) or f['d'].split(';')[0].strip(), 'd': f['d'],
-            'dict': defs(e, 4, 200) if e and w not in NO_DICT else '', 'n': f['n'], 's': toks(zh, w), 'e': en, 'para': toks(f['p'], w), 'good': good,
+            'dict': defs(e, 4, 200) if e and w not in NO_DICT else '', 'n': f['n'], 's': toks(zh, w), 'e': en, 'para': toks(f['p'], w), 'q': q, 'b': b,
             'te': ten, 'tz': tzh, 'x': xs, 'bad': bad, 'why': why, 'src': src.get(k), 'l': level.get(w, 0), 'k': 'ch' if k else 'hsk'})
 stale = [f'{a}[{w}]{b}' for a, w, b, _ in spots if (a, w, b) not in used]
 if unsure: print('Words with more than one reading and no entry in glosses.txt:', unsure)
 if '-v' in sys.argv and set(cuts) - cut_used: print('Unused cuts:', set(cuts) - cut_used)
 if stale and '-v' in sys.argv: print('Unused context rules:', stale)
+errs += [f'{w}: not in any deck' for w in drill if w not in {d['w'] for d in deck}]
 if errs: sys.exit('Deck problems:\n'+'\n'.join(errs))
 # channel and exam phrases, long and short, take turns, so sorting opens mixed
 def turns(*ls):
@@ -203,4 +209,4 @@ dump('deck.json', deck); dump('bank.json', bank); dump('dict.json', dic)
 dump('gloss.json', [[k]+v for k, v in gloss.items()])
 print(len(deck),'deck |',len(bank),'bank |',len(gloss),'glosses |',len(dic),'dictionary')
 if '-v' in sys.argv:
-    for d in deck: print(d['w'], '|', d['p'], '|', d['g'], '|', d['good'])
+    for d in deck: print(d['w'], '|', d['p'], '|', d['g'])

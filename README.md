@@ -15,7 +15,7 @@ To put it online, open the repo's **Settings → Pages** and set **Source** to *
 
 | Set | Size | Has |
 | --- | --- | --- |
-| Study deck | 120 words and phrases (60 from 周扒片, 60 HSK and everyday) | meaning, usage note, sentence, paragraph, lookalikes, common mistake, translation |
+| Study deck | 120 words and phrases (60 from 周扒片, 60 HSK and everyday) | meaning, usage note, sentence, paragraph, lookalikes, common mistake, translation, plus 3 new sentences and 3 misuses used only in practice |
 | Word bank | 5,814 words, HSK 6 and 7–9 (2025 revision) | pinyin and dictionary definition |
 
 - Notes, sentences and paragraphs in the study deck were written for this project by Claude, not taken from the videos. If one sounds off to you, fix it in `content/`.
@@ -42,6 +42,15 @@ Then rebuild. The script stops and names the phrase if a field is missing.
     python tools/build_data.py
 
 New characters show in your system font until you also run `tools/build_fonts.py`.
+
+Practice questions never reuse the study page. Their sentences live in `content/practice-*.txt`, and every study phrase needs three of each:
+
+    # 猝不及防
+    + new sentence that uses it correctly, once || translation
+    - sentence that misuses it || short reason, with the right word
+
+Phrases that could both fit the same gap are listed in `NEAR` in `site/app.js`, so they are never offered against each other.
+New phrases come up in a different random order each time the site is opened.
 
 ### Fixing a pinyin or a definition
 
