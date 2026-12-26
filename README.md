@@ -2,7 +2,8 @@
 
 A practice site for HSK 6 and HSK 7–9 words and phrases, plus idioms and slang from the YouTube channel 周扒片.
 Each phrase earns the five strokes of 正, one for each kind of question you get right:
-recognize it, fill the gap, judge the usage, type it, use it.
+recognize it, fill the gap, judge the usage, type it, translate with it.
+Every round ends with English sentences to translate into Chinese, scored out of 100 with corrections.
 The interface is in Chinese. Definitions, usage notes and translations are in English.
 
 ## Run it
@@ -70,7 +71,15 @@ Strokes 1–3 come in the first sitting. Stroke 4 comes the next day and stroke 
 
 ## Where progress lives
 
-In your browser's storage. **练习 → 设置与备份** copies it to another device. The version hosted on claude.ai syncs by itself, has Claude check your sentences, and can write examples for word-bank entries. On GitHub Pages you compare against a model answer and grade yourself.
+In your browser's storage. **练习 → 设置与备份** copies it to another device. The version hosted on claude.ai syncs by itself and can write examples for word-bank entries.
+
+## Translation grading
+
+Claude scores meaning (40), word choice (25), grammar (20) and naturalness (15), marks each mistake and suggests a fix. `site/grade.js` holds the prompt and the rubric. 85 and up counts as right, 60 to 84 as nearly there. The first attempt sets the next review; a rewrite is practice.
+
+- **On claude.ai** it uses your Claude account. Nothing to set up.
+- **On GitHub Pages** it needs your own [Claude API key](https://platform.claude.com/settings/keys), entered under **练习 → 设置与备份 → AI 批改**. API use is billed separately from a Claude subscription. The key stays in that browser's storage, is left out of backups, and is sent only to Anthropic. Any other page under the same `github.io` address can read the same storage, so set a spend limit on the key. Never put a key in this repo.
+- **Without a key** you compare with a reference translation and grade yourself, or copy a ready-made request into any AI chat.
 
 ## Credits
 
