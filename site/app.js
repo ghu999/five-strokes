@@ -28,6 +28,29 @@ const dueWords = () => learning().filter(w => st(w).n && st(w).d <= today()).sor
 const freshWords = () => mixed(learning().filter(w => !st(w).n));
 const freshLeft = () => Math.max(0, Store.s.o.fresh - learning().filter(w => st(w).f === today()).length);
 
+/* ---------- familiarity ----------
+   Four skills, each 0-1, move toward every answer: r recognise, c choose in context, w write from memory, u use in a translation.
+   Doing a harder thing well also vouches for the easier ones. Together they give 0-100 and one of five levels. */
+const SKILLS = ['r', 'c', 'w', 'u'], WEIGHT = { r: 20, c: 25, w: 25, u: 30 };
+const LEVELS = [['生疏', 0], ['眼熟', 20], ['熟悉', 45], ['熟练', 68], ['精通', 88]];
+const skillOf = (e, k) => k === 'use' ? 'u' : k === 'type' ? 'w' : k === 'gap' || k === 'judge' || (k === 'rev' && !e.q) ? 'c' : 'r';
+function skills(w) {
+  const x = st(w); if (x.a) return { r: 0, c: 0, w: 0, u: 0, ...x.a };
+  const s = x.s || 0;                            // practiced before levels existed: start from the strokes and the last translation
+  return { r: s > 2 ? .84 : s ? .6 : 0, c: s > 2 ? .84 : s > 1 ? .6 : 0, w: s > 3 ? .6 : 0, u: Math.max(s > 4 ? .54 : 0, (x.sc || 0) * .006) };
+}
+const points = w => { const a = skills(w); return Math.round(SKILLS.reduce((n, k) => n + a[k] * WEIGHT[k], 0)); };
+const levelOf = n => LEVELS.reduce((l, [, min], i) => n >= min ? i : l, 0);
+const level = w => levelOf(points(w));
+function learned(w, k, got) {                    // got: 0 wrong … 1 perfect
+  const a = skills(w), i = SKILLS.indexOf(k); a[k] = +(a[k] + (got - a[k]) * .6).toFixed(3);
+  if (got >= .8) for (const j of SKILLS.slice(0, i)) a[j] = Math.max(a[j], a[k]);
+  return a;
+}
+const badge = l => `<em class="lv l${l}">${LEVELS[l][0]}</em>`;
+const levelPick = w => `<select class="pick" data-lv="${esc(w)}" aria-label="修改“${esc(w)}”的等级">${LEVELS.map(([n], i) => `<option value="${i}" ${i === level(w) ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+const bindPick = done => $$('[data-lv]').forEach(x => x.onchange = () => { const v = [.1, .32, .57, .79, .95][x.value]; Store.put(x.dataset.lv, { a: { r: v, c: v, w: v, u: v } }); toast(`“${x.dataset.lv}”改为${LEVELS[x.value][0]}。`); done && done(); });
+
 /* ---------- small drawings ---------- */
 const STROKES = ['M3 4h18', 'M12 4v16', 'M12 12h7', 'M6 11v9', 'M2 20h20'];
 const zheng = (n, cls = '', fresh = 0) => `<svg class="zheng ${cls}" viewBox="0 0 24 24" role="img" aria-label="五笔写了${n}笔">${STROKES.map((d, i) => `<path d="${d}" class="${i < n ? (fresh && i === n - 1 ? 'new' : '') : 'off'}"/>`).join('')}</svg>`;
@@ -189,31 +212,47 @@ function viewWord(w) {
   const e = entry(w); if (!e) return location.hash = '#words';
   const x = st(w), on = active(w);
   app.innerHTML = `<section class="stage card"><div class="wrap">${head(e)}</div></section>${study(e)}<div class="dock"><div class="wrap row"><button class="btn" id="now">现在就练</button>
-    <button class="btn line" id="flip">${on ? '标为认识' : '开始学'}</button>${on ? `<span class="row">${zheng(x.s || 0)}<span class="sub" style="margin:0">${x.n ? when(x.d) : '还没开始'}${x.sc != null ? ` · 上次翻译 ${x.sc} 分` : ''}</span></span>` : ''}</div></div>`;
+    <button class="btn line" id="flip">${on ? '标为认识' : '开始学'}</button>${on ? `<span class="row">${zheng(x.s || 0)}<span class="sub" style="margin:0">${x.n ? when(x.d) : '还没开始'}${x.sc != null ? ` · 上次翻译 ${x.sc} 分` : ''}</span>${levelPick(w)}</span>` : ''}</div></div>`;
   $('#now').onclick = () => { if (!on) Store.put(w, { k: 0, off: 0 }); startSession([w], true); };
   $('#flip').onclick = () => { Store.put(w, { k: on ? 1 : 0, off: 0 }); viewWord(w); };
+  bindPick();
   bindStudy(e, () => viewWord(w));
 }
 const when = d => { const n = d - today(); return n <= 0 ? '该复习了' : n === 1 ? '明天复习' : `${n} 天后复习`; };
 
 /* ---------- phrase list ---------- */
 const FILTERS = [['learn', '在学'], ['known', '认识'], ['all', '全部'], ['ch', '周扒片'], ['6', 'HSK 6'], ['7', 'HSK 7–9'], ['mine', '来自字幕']];
-let filt = '', query = '', cap = 60;
+let filt = '', query = '', cap = 60, lvl = -1, quizN = 10;
 const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').toLowerCase();
 function viewWords() {
   if (!filt) filt = learning().length ? 'learn' : 'all';
-  app.innerHTML = `<div class="wrap page"><h1>词库</h1><input id="q" type="search" placeholder="搜索汉字、拼音或英文释义" aria-label="搜索词库" value="${esc(query)}">
-  <div class="chips" role="group" aria-label="筛选">${FILTERS.map(([k, n]) => `<button data-f="${k}" aria-pressed="${k === filt}">${n}</button>`).join('')}</div><div id="out"></div></div>`;
+  app.innerHTML = `<div class="wrap page"><h1>词库</h1><section id="quiz"></section><input id="q" type="search" placeholder="搜索汉字、拼音或英文释义" aria-label="搜索词库" value="${esc(query)}">
+  <div class="chips" role="group" aria-label="筛选">${FILTERS.map(([k, n]) => `<button data-f="${k}" aria-pressed="${k === filt}">${n}</button>`).join('')}</div><div id="lvls"></div><div id="out"></div></div>`;
   $('#q').oninput = ev => { query = ev.target.value; cap = 60; rows(); };
-  $$('[data-f]').forEach(b => b.onclick = () => { filt = b.dataset.f; cap = 60; $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); rows(); });
+  $$('[data-f]').forEach(b => b.onclick = () => { filt = b.dataset.f; lvl = -1; cap = 60; $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); rows(); });
   rows();
 }
+function quizPanel() {
+  const all = learning(), from = lvl < 0 ? all : all.filter(w => level(w) === lvl), n = Math.min(quizN, from.length);
+  $('#quiz').innerHTML = !all.length ? '' : `<div><h2>随机抽查</h2><p>从在学的 ${all.length} 个词里${lvl < 0 ? '' : `挑出“${LEVELS[lvl][0]}”的，`}随机抽 ${n} 个，换着方式考你：答对了下一题变难，答错了变简单。考完给每个词标出熟悉程度。</p></div>
+    <div class="row"><label>抽几个<select id="qn">${[5, 10, 20, 50].map(x => `<option ${x === quizN ? 'selected' : ''}>${x}</option>`).join('')}</select></label><button class="btn white" id="quizGo" ${n ? '' : 'disabled'}>开始抽查</button></div>`;
+  if (!all.length) return;
+  $('#qn').onchange = ev => { quizN = +ev.target.value; quizPanel(); };
+  $('#quizGo').onclick = () => startQuiz(shuffle(from).slice(0, quizN));
+}
+function levelChips() {
+  const all = learning();
+  $('#lvls').innerHTML = filt !== 'learn' || !all.length ? '' : `<div class="chips small" role="group" aria-label="熟悉程度">${[[-1, '全部等级', all.length], ...LEVELS.map(([n], i) => [i, n, all.filter(w => level(w) === i).length])].map(([i, n, c]) => `<button data-l="${i}" aria-pressed="${i === lvl}">${n} ${c}</button>`).join('')}</div>`;
+  $$('[data-l]').forEach(b => b.onclick = () => { lvl = +b.dataset.l; cap = 60; rows(); });
+}
 function rows() {
+  levelChips(); quizPanel();
   const mine = Object.keys(Store.s.c).filter(w => !byW.has(w)).map(entry), q = query.trim(), fq = flat(q);
-  let L = [...DECK, ...mine, ...BANK].filter(e => filt === 'all' || (filt === 'learn' ? active(e.w) : filt === 'known' ? st(e.w).k : filt === 'ch' ? e.k === 'ch' : filt === 'mine' ? e.k === 'mine' : e.l === +filt));
+  let L = [...DECK, ...mine, ...BANK].filter(e => filt === 'all' || (filt === 'learn' ? active(e.w) && (lvl < 0 || level(e.w) === lvl) : filt === 'known' ? st(e.w).k : filt === 'ch' ? e.k === 'ch' : filt === 'mine' ? e.k === 'mine' : e.l === +filt));
+  if (filt === 'learn') L.sort((a, b) => points(a.w) - points(b.w));      // weakest first
   if (q) L = L.filter(e => e.w.includes(q) || flat(e.p).startsWith(fq) || (/[a-z]{3}/.test(fq) && e.d.toLowerCase().includes(q.toLowerCase())));
-  $('#out').innerHTML = !L.length ? `<p class="empty">${q ? '这个词表里没有找到。' : filt === 'learn' ? '你还没有在学的词。去“认词”里挑一些，或者在这里点“学”。' : filt === 'known' ? '标为“认识”的词会出现在这里。' : '从字幕里添加的词会出现在这里。'}</p>`
-    : `<p class="sub">共 ${L.length.toLocaleString()} 个词</p><ul class="list">${L.slice(0, cap).map(e => `<li>${active(e.w) ? zheng(st(e.w).s || 0) : '<span></span>'}<div><a href="#w" data-open="${esc(e.w)}" lang="zh">${esc(e.w)}</a><small>${esc(light(e.p))}</small></div><p>${esc(e.g)}</p><div class="acts"><button class="text" data-t="${esc(e.w)}">${active(e.w) ? '认识了' : '学'}</button></div></li>`).join('')}</ul>${L.length > cap ? '<button class="btn line" id="more" style="margin-top:18px">显示更多</button>' : ''}`;
+  $('#out').innerHTML = !L.length ? `<p class="empty">${q ? '这个词表里没有找到。' : lvl >= 0 ? '这个等级还没有词。' : filt === 'learn' ? '你还没有在学的词。去“认词”里挑一些，或者在这里点“学”。' : filt === 'known' ? '标为“认识”的词会出现在这里。' : '从字幕里添加的词会出现在这里。'}</p>`
+    : `<p class="sub">共 ${L.length.toLocaleString()} 个词</p><ul class="list">${L.slice(0, cap).map(e => `<li>${active(e.w) ? zheng(st(e.w).s || 0) : '<span></span>'}<div><a href="#w" data-open="${esc(e.w)}" lang="zh">${esc(e.w)}</a><small>${esc(light(e.p))}${active(e.w) ? ' ' + badge(level(e.w)) : ''}</small></div><p>${esc(e.g)}</p><div class="acts"><button class="text" data-t="${esc(e.w)}">${active(e.w) ? '认识了' : '学'}</button></div></li>`).join('')}</ul>${L.length > cap ? '<button class="btn line" id="more" style="margin-top:18px">显示更多</button>' : ''}`;
   $$('[data-t]').forEach(b => b.onclick = () => { const w = b.dataset.t, on = active(w), old = Store.s.p[w]; Store.put(w, { k: on ? 1 : 0, off: 0 }); rows(); toast(on ? `“${w}”已标为认识。` : `“${w}”已加入学习。`, '撤销', () => { Store.drop(w, old); if ($('#out')) rows(); }); });
   if ($('#more')) $('#more').onclick = () => { cap += 60; rows(); };
 }
@@ -284,12 +323,13 @@ function startSession(words, ahead) {
 function quit() { session = null; document.body.classList.remove('busy'); route(); scrollTo(0, 0); }
 function step() {
   scrollTo(0, 0); toastEl.innerHTML = '';
+  if (session.quiz) return quizStep();
   const it = session.q[0]; if (!it) return session.finals.length ? askFinal() : finish();
   const e = entry(it.w); if (!e) { session.q.shift(); return step(); }
   ask(e, kind(e));
 }
 const frame = (title, prompt, answer) => {
-  const pc = Math.max(0, Math.round(100 * (1 - left() / session.owed)));
+  const pc = session.quiz ? quizProgress() : Math.max(0, Math.round(100 * (1 - left() / session.owed)));
   app.innerHTML = `<div class="top"><button id="x" aria-label="离开练习">×</button><div class="prog" role="progressbar" aria-label="本轮进度" aria-valuenow="${pc}" aria-valuemax="100"><i style="width:${Math.max(3, pc)}%"></i></div><span>${session.q.length ? `还剩 ${session.q.length} 个词` : `还剩 ${session.finals.length} 句翻译`}</span></div>
   <section class="stage q"><div class="wrap"><h2>${title}</h2>${prompt}</div></section><section class="a">${answer}</section><div id="fb" role="status"></div>`;
   $('#x').onclick = quit;
@@ -322,6 +362,7 @@ function choose(e, title, prompt, opts, cls, zh, explain) {
 }
 const heard = e => `${grid(e.w)}<div style="margin-top:12px">${say(e.w, '发音')}</div>`;
 function ask(e, k) {
+  session.kind = k;
   const meaning = `<p><b class="zh" lang="zh">${esc(e.w)}</b> ${esc(light(e.p))}：${esc(e.g)}</p>`;
   if (k === 'mean') {
     const wrong = e.x ? [...shuffle(e.x).slice(0, 2).map(x => x[1]), ...others(e, 2, DECK).map(x => x.g)] : others(e, 4).map(x => x.g);
@@ -362,14 +403,15 @@ async function pickSentence(e, it) {             // [Chinese, English], in a sit
 }
 const wait = t => `<div class="sheet mid"><div class="wrap"><span class="spin"></span><p>${t}</p></div></div>`;
 async function askFinal() {
-  const it = session.finals[0], e = entry(it.w), mine = session; if (!e) { session.finals.shift(); return step(); }
+  const it = session.quiz ? session.q[0] : session.finals[0], e = entry(it.w), mine = session, stage = session.quiz ? '' : '最后一关：'; if (!e) { session.finals.shift(); return step(); }
+  session.kind = 'use';
   if (!it.pair) {
-    if (AI.on && (!e.q || it.swap || (st(e.w).t || 0) > 3)) { frame('最后一关：翻译', '<p class="def">…</p>', ''); $('#fb').innerHTML = wait('正在想一个新句子…'); }
+    if (AI.on && (!e.q || it.swap || (st(e.w).t || 0) > 3)) { frame(stage + '翻译', '<p class="def">…</p>', ''); $('#fb').innerHTML = wait('正在想一个新句子…'); }
     it.pair = await pickSentence(e, it) || []; it.swap = 0; if (session !== mine) return;
     if (it.pair[1]) it.seen.push(it.pair[1]);
   }
   const [zh, en] = it.pair, ai = AI.on && en;
-  frame(en ? '最后一关：翻译' : '最后一关：造句', en ? `<p class="def" lang="en">${esc(en)}</p><p class="en">译成中文，并用上 <button class="chip" id="peek" lang="zh">${esc(e.w)}</button></p>` : `${grid(e.w)}<p class="en">用这个词写一个句子。最好写自己生活里的真事，更容易记住。</p>`,
+  frame(stage + (en ? '翻译' : '造句'), en ? `<p class="def" lang="en">${esc(en)}</p><p class="en">译成中文，并用上 <button class="chip" id="peek" lang="zh">${esc(e.w)}</button></p>` : `${grid(e.w)}<p class="en">用这个词写一个句子。最好写自己生活里的真事，更容易记住。</p>`,
     `<form id="f"><textarea id="ans" lang="zh" placeholder="在这里写中文" aria-label="你的译文">${esc(it.draft || '')}</textarea><div class="send"><button class="btn">${ai ? '请 Claude 打分' : '对照参考译文'}</button>${en && (ai || (e.q && it.seen.length < 4)) ? '<button type="button" class="text" id="swap">换一句</button>' : ''}<button type="button" class="text" id="idk">我不会</button></div></form>
      ${ai || !en || window.claude?.use ? '' : '<p class="sub">想自动打分？<button class="text" id="toKey">在设置里连接 Claude</button></p>'}`);
   const ta = $('#ans'); if (matchMedia('(min-width:700px)').matches) ta.focus();
@@ -412,7 +454,7 @@ function result(e, it, g, v) {
   $('#fb').innerHTML = `<div class="sheet ${level} slim"><div class="wrap"><div class="row">${g || it.first === 0 ? again : ''}<button class="btn ${level === 'good' ? 'ok' : ''}" id="cont">继续</button></div></div></div>`;
   let used = false; $('#cont').onclick = () => { if (used) return; used = true; closeFinal(e, level, g || it.tried ? score : 0); step(); };
   if ($('#redo')) $('#redo').onclick = () => { it.tried = 1; it.draft = v; askFinal(); };
-  if (it.tried && g) toast(`第一次 ${it.first} 分，这一次 ${g.score} 分。复习时间按第一次算。`);
+  if (it.tried && g) toast(`第一次 ${it.first} 分，这一次 ${g.score} 分。${session.quiz ? '等级' : '复习时间'}按第一次算。`);
   scrollTo(0, 0); $('#cont').focus({ preventScroll: true });
 }
 function selfGrade(e, it, v) {
@@ -422,6 +464,7 @@ function selfGrade(e, it, v) {
   $$('[data-g]').forEach(b => b.onclick = () => { closeFinal(e, b.dataset.g); step(); }); $('#fb').scrollIntoView({ block: 'end' });
 }
 function closeFinal(e, g, score) {               // the first attempt decides when the phrase comes back
+  if (session.quiz) return quizSettle(e, g, score);
   const it = session.finals.shift(), x = { s: 0, i: 1, n: 0, l: 0, d: 0, ...st(e.w) }, T = today(), v = { n: x.n + 1, t: (x.t || 0) + 1, k: 0, off: 0 };
   if (score != null) { v.sc = score; session.score[e.w] = score; }
   if (it.fifth) {                                // due for its fifth stroke; otherwise the translation is extra practice
@@ -429,20 +472,23 @@ function closeFinal(e, g, score) {               // the first attempt decides wh
     v.d = T + v.i;
   } else if (g !== 'good') { v.i = Math.max(1, Math.round(x.i * (g === 'mid' ? .7 : .4))); v.d = Math.min(Math.max(x.d, T + 1), T + v.i); }
   if (g === 'bad') v.l = x.l + 1;
+  v.a = learned(e.w, 'u', score != null ? score / 100 : worth(g));
   Store.put(e.w, v); Store.tick(); session.done.add(e.w);
 }
 
 /* ---------- feedback and spacing ---------- */
 const TITLES = { good: ['对了', '没错', '答对了', '很好'], mid: ['差一点'], bad: ['不太对'] };
 function feedback(e, g, html, canOverride) {
-  const was = st(e.w).s || 0, now = g === 'good' ? Math.min(5, was + 1) : was;
+  const was = st(e.w).s || 0, now = g === 'good' && !session.quiz ? Math.min(5, was + 1) : was;
   $('#fb').innerHTML = `<div class="sheet ${g}"><div class="wrap">${zheng(now, 'big', g === 'good' && now > was)}<div><h2>${shuffle(TITLES[g])[0]}</h2>${html}</div><div class="go"><button class="btn ${g === 'good' ? 'ok' : g === 'bad' ? 'no' : ''}" id="cont">继续</button>${canOverride ? '<button class="text" id="over">算我答对</button>' : ''}</div></div></div>`;
   let used = false; const go = v => { if (used) return; used = true; settle(e, v); step(); };
   $('#cont').onclick = () => go(g); if ($('#over')) $('#over').onclick = () => go('good');
   $('#cont').focus({ preventScroll: true }); $('#fb').scrollIntoView({ block: 'end', behavior: 'smooth' });
 }
 // Spacing: strokes 1-3 in the first sitting, 4 the next day, 5 three days on, then gaps that roughly double.
+const worth = g => ({ good: 1, mid: .5, bad: 0 }[g]);
 function settle(e, g) {
+  if (session.quiz) return quizSettle(e, g);
   const x = { s: 0, i: 0, n: 0, l: 0, ...st(e.w) }, it = session.q.shift(), T = today(), v = { n: x.n + 1, k: 0, off: 0 }; if (!x.n) v.f = T;
   let again = false;
   if (g === 'good') {
@@ -452,6 +498,7 @@ function settle(e, g) {
     session.got[e.w] = (session.got[e.w] || 0) + (v.s - x.s);
   } else if (g === 'mid') { v.i = Math.max(1, x.s >= 5 ? Math.round(x.i * .6) : 1); v.d = x.s < 3 ? T : T + v.i; again = x.s < 3; }
   else { v.l = x.l + 1; v.i = 1; v.d = T; again = true; if (x.s >= 5) v.s = 3; }
+  v.a = learned(e.w, skillOf(e, session.kind), worth(g));
   it.tries = (it.tries || 0) + 1;
   if (it.tries > 7) again = false;
   Store.put(e.w, v); Store.tick();
@@ -466,6 +513,50 @@ function finish() {
   session = null;
   if ($('#more')) $('#more').onclick = () => startSession([...dueWords(), ...freshWords().slice(0, freshLeft())].slice(0, Store.s.o.size));
   $$('a[href^="#"]', app).forEach(a => a.addEventListener('click', () => { if (a.hash === (location.hash || '#today')) setTimeout(route); }));
+}
+
+/* ---------- random check from the phrase list ----------
+   Each phrase climbs or drops a four-rung ladder, starting near its current level: two or three questions, never the same kind twice. */
+const RUNG = [null, ['mean', 'tone'], ['gap', 'judge'], ['type'], ['use']], RUNG_BARE = [null, ['mean', 'tone'], ['rev'], ['type'], ['use']];
+const KIND = { mean: '认意思', tone: '辨声调', gap: '选词填空', judge: '辨用法', rev: '选词', type: '打出来', use: '翻译' };
+function startQuiz(words) {
+  const q = shuffle(words).map(w => ({ w, seen: [], r: Math.min(3, level(w) + 1), lo: 0, hi: canTranslate(w) ? 5 : 4, log: [], was: level(w) }));
+  q.forEach(x => x.r = Math.min(x.r, x.hi - 1));
+  session = { quiz: true, q, items: [...q], total: q.length, finals: [], done: new Set(), got: {}, score: {} };
+  document.body.classList.add('busy'); step();
+}
+const quizProgress = () => Math.round(100 * session.items.reduce((n, x) => n + (x.end ? 1 : x.log.length / 3), 0) / session.total);
+function quizStep() {
+  const it = session.q[0]; if (!it) return quizDone();
+  const e = entry(it.w), kinds = (e.q ? RUNG : RUNG_BARE)[it.r], k = shuffle(kinds.filter(x => !it.log.some(l => l[0] === x)))[0] || kinds[0];
+  k === 'use' ? askFinal() : ask(e, k);
+}
+function quizSettle(e, g, score) {
+  const it = session.q.shift(), k = session.kind, x = { s: 0, i: 0, n: 0, l: 0, d: 0, ...st(e.w) }, T = today(), pass = g === 'good' || (k === 'use' && g === 'mid');
+  const v = { n: x.n + 1, a: learned(e.w, skillOf(e, k), score != null ? score / 100 : worth(g)) };
+  if (!x.n) { v.f = T; v.d = T; }
+  if (k === 'use') { v.t = (x.t || 0) + 1; if (score != null) v.sc = score; }
+  if (!pass) { v.l = x.l + 1; v.d = x.d ? Math.min(x.d, T) : T; }                    // a miss brings the phrase back into today's practice
+  Store.put(e.w, v); Store.tick();
+  it.log.push([k, pass ? (g === 'good' ? 2 : 1) : 0, score]);
+  pass ? it.lo = it.r++ : it.hi = it.r--;
+  const settled = it.r <= it.lo || it.r >= it.hi;
+  if (settled && it.log.length < 2) it.r = pass ? 2 : 1;                                // one answer is not enough to judge by
+  if ((settled && it.log.length > 1) || it.log.length > 2) it.end = 1;
+  else session.q.splice(Math.min(session.q.length, 2 + Math.random() * 4 | 0), 0, it);
+}
+function quizDone() {
+  const L = session.items.map(x => ({ ...x, now: level(x.w), e: entry(x.w) })).sort((a, b) => points(a.w) - points(b.w)), count = LEVELS.map((_, i) => L.filter(x => x.now === i).length);
+  const weak = L.filter(x => x.now < 2 || x.log.some(l => !l[1])).map(x => x.w), up = L.filter(x => x.now > x.was).length;
+  document.body.classList.remove('busy'); session = null; pop.hidden = true; toastEl.innerHTML = '';
+  app.innerHTML = `<section class="stage hero"><div class="wrap one"><h1>抽查了 ${L.length} 个词</h1><p>${up ? `${up} 个词升了级。` : ''}${weak.length ? `${weak.length} 个还不稳，答错的已经放回今天的复习里。` : '每一个都答得很稳。'}</p>
+    <div class="spread" role="img" aria-label="${LEVELS.map(([n], i) => `${n} ${count[i]} 个`).join('，')}">${LEVELS.map(([n], i) => count[i] ? `<div style="flex:${count[i]}" class="l${i}"><b>${count[i]}</b><span>${n}</span></div>` : '').join('')}</div>
+    <div class="row">${weak.length ? '<button class="btn white" id="weak">重点练薄弱的词</button>' : ''}<button class="btn ${weak.length ? 'ghost' : 'white'}" id="again">再抽一次</button><button class="text" id="back">回到词库</button></div></div></section>
+  <div class="wrap page"><ul class="list marks">${L.map(({ w, e, was, now, log }) => `<li><div><a href="#w" data-open="${esc(w)}" lang="zh">${esc(w)}</a><small>${esc(light(e.p))}</small></div><div><p>${esc(e.g)}</p><p class="log">${log.map(([k, ok, sc]) => `<span class="${['no', 'half', 'yes'][ok]}">${KIND[k]} ${ok ? '✓' : '✗'}${sc != null ? ` ${sc} 分` : ''}</span>`).join('')}</p></div><div class="lvc">${was !== now ? `<small>${LEVELS[was][0]} →</small>` : ''}${levelPick(w)}</div></li>`).join('')}</ul><p class="sub">觉得等级不准，可以直接改。</p></div>`;
+  bindPick(); scrollTo(0, 0);
+  if ($('#weak')) $('#weak').onclick = () => startSession(weak, true);
+  $('#again').onclick = () => { const all = learning(), from = lvl < 0 ? all : all.filter(w => level(w) === lvl); startQuiz(shuffle(from.length ? from : all).slice(0, quizN)); };
+  $('#back').onclick = () => { filt = 'learn'; location.hash === '#words' ? route() : location.hash = '#words'; scrollTo(0, 0); };
 }
 
 /* ---------- glue ---------- */
@@ -504,5 +595,5 @@ Promise.all([get('deck.json'), get('bank.json'), get('gloss.json')]).then(([d, b
   route();
 }).catch(() => { app.innerHTML = '<p class="loading">词库没有加载成功，请刷新页面。如果是直接打开的文件，请改用本地服务器：<code>python3 -m http.server</code></p>'; });
 if (window.claude?.use) claude.use('sample').then(s => { sample = s; AI.setHost(s); if (!session) aiBox(); if (s && $('#app .study') && !session) { /* offer writing on an already open study page */ const h = location.hash; if (h === '#w') route(); } }).catch(() => {});
-window.__app = { mine, loadDict, entry, startSession, get byW() { return byW; } };
+window.__app = { mine, loadDict, entry, startSession, startQuiz, cur: () => session?.q[0]?.w, get byW() { return byW; } };
 }

@@ -73,6 +73,10 @@ Strokes 1–3 come in the first sitting. Stroke 4 comes the next day and stroke 
 
 In your browser's storage. **练习 → 设置与备份** copies it to another device. The version hosted on claude.ai syncs by itself and can write examples for word-bank entries.
 
+## Random check and levels
+
+**词库 → 随机抽查** draws a random set from the phrases you're learning. Each gets two or three questions of different kinds, harder after a right answer and easier after a wrong one. A phrase's level (生疏, 眼熟, 熟悉, 熟练, 精通) comes from four skills: recognizing it, choosing it in context, typing it and translating with it. All practice moves the level, and you can correct it by hand. A miss brings the phrase back into that day's reviews. A right answer changes the level but not the review date or the strokes.
+
 ## Translation grading
 
 Claude scores meaning (40), word choice (25), grammar (20) and naturalness (15), marks each mistake and suggests a fix. `site/grade.js` holds the prompt and the rubric. 85 and up counts as right, 60 to 84 as nearly there. The first attempt sets the next review; a rewrite is practice.
